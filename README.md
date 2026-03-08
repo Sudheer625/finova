@@ -105,7 +105,7 @@ This project is Render-ready with:
 3. Connect the repository and select the `loan_tracker` root.
 4. Use:
    - Build Command: `pip install -r requirements.txt`
-   - Start Command: `gunicorn wsgi:app`
+   - Start Command: `python -m gunicorn wsgi:app`
 5. Add environment variable:
    - `SECRET_KEY` = strong random value
 6. Deploy.
