@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Customers') }} - Finova{% endblock %}
+{% block content %}
+<section class="page-header">
+    <div>
+        <h1 class="page-title">{{ _('Customers') }}</h1>
+        <p class="page-subtitle">{{ _('Search, filter, and manage customer loan lifecycle status.') }}</p>
+    </div>
+    <a href="{{ url_for('main.add_customer') }}" class="btn btn-primary">
+        <i class="bi bi-person-plus-fill me-1"></i>{{ _('Add Customer') }}
+    </a>
+</section>
+
+<section class="glass-card mb-3">
+    <form method="get" class="row g-2 align-items-end">
+        <div class="col-md-4">
+            <label class="form-label">{{ _('Search by Name') }}</label>
+            <div class="input-with-icon">
+                <i class="bi bi-search"></i>
+                <input type="text" name="search" class="form-control" value="{{ filters.search }}">
+            </div>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">{{ _('Search by Phone') }}</label>
+            <input type="text" name="phone" class="form-control" value="{{ filters.phone }}">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">{{ _('Status') }}</label>
+            <select name="status" class="form-select">
+                <option value="all" {% if filters.status == 'all' %}selected{% endif %}>{{ _('All') }}</option>
+                <option value="pending" {% if filters.status == 'pending' %}selected{% endif %}>{{ _('Pending') }}</option>
+                <option value="completed" {% if filters.status == 'completed' %}selected{% endif %}>{{ _('Completed') }}</option>
+                <option value="overdue" {% if filters.status == 'overdue' %}selected{% endif %}>{{ _('Overdue') }}</option>
+            </select>
+        </div>
+        <div class="col-md-2 d-grid">
+            <button class="btn btn-outline-primary">{{ _('Apply') }}</button>
+        </div>
+    </form>
+</section>
+
+<section class="table-shell">
+    <div class="table-responsive">
+        <table class="table modern-table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>{{ _('Name') }}</th>
+                    <th>{{ _('Phone') }}</th>
+                    <th>{{ _('Principal') }}</th>
+                    <th>{{ _('Rate') }}</th>
+                    <th>{{ _('Status') }}</th>
+                    <th class="text-end">{{ _('Action') }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for customer in customers %}
+                <tr>
+                    <td>
+                        <div class="customer-cell">
+                            <span class="avatar-circle">{{ customer.name[:1] }}</span>
+                            <span>{{ customer.name }}</span>
+                        </div>
+                    </td>
+                    <td>{{ customer.phone }}</td>
+                    <td>{{ "%.2f"|format(customer.principal_amount) }}</td>
+                    <td>{{ customer.interest_rate }}%</td>
+                    <td>
+                        {% if customer.loan_status == 'completed' %}
+                            <span class="status-badge status-paid">{{ _('Completed') }}</span>
+                        {% elif customer.loan_status == 'overdue' %}
+                            <span class="status-badge status-overdue">{{ _('Overdue') }}</span>
+                        {% else %}
+                            <span class="status-badge status-pending">{{ _('Pending') }}</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-end">
+                        <div class="d-inline-flex gap-1 flex-wrap justify-content-end">
+                            <a class="btn btn-sm btn-outline-primary" href="{{ url_for('main.customer_profile', customer_id=customer.id) }}">
+                                <i class="bi bi-arrow-up-right-circle me-1"></i>{{ _('Profile') }}
+                            </a>
+                            <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('main.edit_customer', customer_id=customer.id) }}">
+                                <i class="bi bi-pencil-square me-1"></i>{{ _('Edit') }}
+                            </a>
+                            <form method="post" action="{{ url_for('main.delete_customer', customer_id=customer.id) }}" onsubmit="return confirm('{{ _('Delete this customer?') }}');">
+                                <button class="btn btn-sm btn-outline-danger" type="submit">
+                                    <i class="bi bi-trash3 me-1"></i>{{ _('Delete') }}
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6">
+                        <div class="empty-state">
+                            <i class="bi bi-people"></i>
+                            <p>{{ _('No customers found.') }}</p>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

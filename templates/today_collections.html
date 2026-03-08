@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Today\'s Collections') }} - Finova{% endblock %}
+{% block content %}
+<section class="page-header">
+    <div>
+        <h1 class="page-title">{{ _('Today\'s Collections') }}</h1>
+        <p class="page-subtitle">{{ _('Capture payments quickly for due schedules and reduce pending amounts.') }}</p>
+    </div>
+    <a href="{{ url_for('main.customers') }}" class="btn btn-outline-primary">{{ _('View All Customers') }}</a>
+</section>
+
+<section class="table-shell">
+    <div class="table-responsive">
+        <table class="table modern-table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>{{ _('Customer') }}</th>
+                    <th>{{ _('Phone') }}</th>
+                    <th>{{ _('Cycle') }}</th>
+                    <th>{{ _('Due') }}</th>
+                    <th>{{ _('Remaining') }}</th>
+                    <th>{{ _('Status') }}</th>
+                    <th class="text-end">{{ _('Action') }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in collections %}
+                <tr class="{% if row.status != 'paid' %}table-row-pending{% endif %}">
+                    <td>{{ row.name }}</td>
+                    <td>{{ row.phone }}</td>
+                    <td>{{ row.cycle_number }}</td>
+                    <td>{{ "%.2f"|format(row.due_amount) }}</td>
+                    <td>{{ "%.2f"|format(row.remaining_amount) }}</td>
+                    <td>
+                        {% if row.status == 'overdue' %}
+                            <span class="status-badge status-overdue">{{ _('Overdue') }}</span>
+                        {% else %}
+                            <span class="status-badge status-pending">{{ _('Pending') }}</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-end">
+                        <form method="post" action="{{ url_for('main.add_payment', customer_id=row.customer_id, schedule_id=row.id) }}" class="collection-actions">
+                            <input
+                                type="number"
+                                step="0.01"
+                                min="0.01"
+                                max="{{ row.remaining_amount }}"
+                                name="payment_amount"
+                                class="form-control form-control-sm collection-input"
+                                required
+                                placeholder="{{ _('Amount') }}"
+                            >
+                            <button class="btn btn-sm btn-success js-mark-paid" type="submit" data-full-amount="{{ '%.2f'|format(row.remaining_amount) }}">
+                                {{ _('Mark Paid') }}
+                            </button>
+                            <button class="btn btn-sm btn-warning js-partial" type="button">{{ _('Partial Payment') }}</button>
+                            <a class="btn btn-sm btn-outline-primary" href="{{ url_for('main.customer_profile', customer_id=row.customer_id) }}">{{ _('Edit') }}</a>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="7">
+                        <div class="empty-state">
+                            <i class="bi bi-calendar2-x"></i>
+                            <p>{{ _('No collections due for today.') }}</p>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

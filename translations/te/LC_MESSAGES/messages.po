@@ -1,0 +1,360 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: loan-tracker 1.0\n"
+"POT-Creation-Date: 2026-03-04 00:00+0000\n"
+"PO-Revision-Date: 2026-03-04 00:00+0000\n"
+"Last-Translator: System <noreply@example.com>\n"
+"Language: te\n"
+"Language-Team: Telugu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Loan Tracker"
+msgstr "రుణ ట్రాకర్"
+
+msgid "Micro Lending Tracker"
+msgstr "మైక్రో రుణ ట్రాకర్"
+
+msgid "Toggle navigation"
+msgstr "నావిగేషన్ మార్చు"
+
+msgid "Dashboard"
+msgstr "డ్యాష్‌బోర్డ్"
+
+msgid "Customers"
+msgstr "కస్టమర్లు"
+
+msgid "Today's Collections"
+msgstr "ఈరోజు వసూళ్లు"
+
+msgid "Add Customer"
+msgstr "కస్టమర్ జోడించండి"
+
+msgid "Language"
+msgstr "భాష"
+
+msgid "Close"
+msgstr "మూసివేయి"
+
+msgid "View Customers"
+msgstr "కస్టమర్లను చూడండి"
+
+msgid "Total Money Given"
+msgstr "మొత్తం ఇచ్చిన మొత్తం"
+
+msgid "Total Money Collected"
+msgstr "మొత్తం వసూలు"
+
+msgid "Total Pending Amount"
+msgstr "పెండింగ్ మొత్తం"
+
+msgid "Overdue Customers"
+msgstr "ఆలస్యం చేసిన కస్టమర్లు"
+
+msgid "Quick Actions"
+msgstr "త్వరిత చర్యలు"
+
+msgid "Use quick actions to manage loans and collections quickly."
+msgstr "రుణాలు మరియు వసూళ్లను త్వరగా నిర్వహించడానికి త్వరిత చర్యలను ఉపయోగించండి."
+
+msgid "Add New Customer"
+msgstr "కొత్త కస్టమర్ జోడించండి"
+
+msgid "Search Customers"
+msgstr "కస్టమర్లను వెతకండి"
+
+msgid "Record Today's Payments"
+msgstr "ఈరోజు చెల్లింపులను నమోదు చేయండి"
+
+msgid "Customer Name"
+msgstr "కస్టమర్ పేరు"
+
+msgid "Customer name is required."
+msgstr "కస్టమర్ పేరు తప్పనిసరి."
+
+msgid "Phone Number"
+msgstr "ఫోన్ నంబర్"
+
+msgid "Enter a valid phone number."
+msgstr "చెల్లుబాటు అయ్యే ఫోన్ నంబర్ నమోదు చేయండి."
+
+msgid "Principal Amount"
+msgstr "ప్రధాన మొత్తం"
+
+msgid "Principal must be positive."
+msgstr "ప్రధాన మొత్తం ధనాత్మకంగా ఉండాలి."
+
+msgid "Interest Rate"
+msgstr "వడ్డీ శాతం"
+
+msgid "Interest Rate (%)"
+msgstr "వడ్డీ శాతం (%)"
+
+msgid "Interest rate must be between 0 and 100."
+msgstr "వడ్డీ శాతం 0 మరియు 100 మధ్య ఉండాలి."
+
+msgid "Loan Type"
+msgstr "రుణ రకం"
+
+msgid "Select type"
+msgstr "రకాన్ని ఎంచుకోండి"
+
+msgid "Weekly"
+msgstr "వారంవారీ"
+
+msgid "Monthly"
+msgstr "నెలవారీ"
+
+msgid "Select a loan type."
+msgstr "రుణ రకాన్ని ఎంచుకోండి."
+
+msgid "Interest Model"
+msgstr "వడ్డీ మోడల్"
+
+msgid "Select model"
+msgstr "మోడల్ ఎంచుకోండి"
+
+msgid "Flat"
+msgstr "స్థిర"
+
+msgid "Reducing"
+msgstr "తరుగుతున్న"
+
+msgid "Select an interest model."
+msgstr "వడ్డీ మోడల్‌ను ఎంచుకోండి."
+
+msgid "Duration (cycles)"
+msgstr "వ్యవధి (సైకిళ్లు)"
+
+msgid "Duration must be at least 1."
+msgstr "వ్యవధి కనీసం 1 ఉండాలి."
+
+msgid "Loan Start Date"
+msgstr "రుణ ప్రారంభ తేదీ"
+
+msgid "Start date is required."
+msgstr "ప్రారంభ తేదీ తప్పనిసరి."
+
+msgid "Save Customer"
+msgstr "కస్టమర్ సేవ్ చేయండి"
+
+msgid "Search by Name"
+msgstr "పేరు ద్వారా వెతకండి"
+
+msgid "Search by Phone"
+msgstr "ఫోన్ ద్వారా వెతకండి"
+
+msgid "Status"
+msgstr "స్థితి"
+
+msgid "All"
+msgstr "అన్నీ"
+
+msgid "Pending"
+msgstr "పెండింగ్"
+
+msgid "Completed"
+msgstr "పూర్తైంది"
+
+msgid "Overdue"
+msgstr "ఆలస్యం"
+
+msgid "Apply"
+msgstr "వర్తించు"
+
+msgid "Name"
+msgstr "పేరు"
+
+msgid "Phone"
+msgstr "ఫోన్"
+
+msgid "Principal"
+msgstr "ప్రధాన"
+
+msgid "Rate"
+msgstr "శాతం"
+
+msgid "Action"
+msgstr "చర్య"
+
+msgid "Profile"
+msgstr "ప్రొఫైల్"
+
+msgid "No customers found."
+msgstr "కస్టమర్లు కనబడలేదు."
+
+msgid "Customer Profile"
+msgstr "కస్టమర్ ప్రొఫైల్"
+
+msgid "View Ledger"
+msgstr "లెడ్జర్ చూడండి"
+
+msgid "Download PDF"
+msgstr "PDF డౌన్‌లోడ్"
+
+msgid "Total Collected"
+msgstr "మొత్తం వసూలు"
+
+msgid "Remaining Balance"
+msgstr "మిగిలిన బ్యాలెన్స్"
+
+msgid "Payment Schedule"
+msgstr "చెల్లింపు పట్టిక"
+
+msgid "Cycle"
+msgstr "సైకిల్"
+
+msgid "Due Date"
+msgstr "చెల్లించాల్సిన తేదీ"
+
+msgid "Due Amount"
+msgstr "చెల్లించాల్సిన మొత్తం"
+
+msgid "Paid Amount"
+msgstr "చెల్లించిన మొత్తం"
+
+msgid "Remaining"
+msgstr "మిగిలిన మొత్తం"
+
+msgid "Edit Payment"
+msgstr "చెల్లింపును సవరించు"
+
+msgid "Paid"
+msgstr "చెల్లించారు"
+
+msgid "Carried"
+msgstr "తదుపరి సైకిల్‌కు మార్చబడింది"
+
+msgid "Record"
+msgstr "నమోదు చేయండి"
+
+msgid "Closed"
+msgstr "మూసివేసింది"
+
+msgid "Record Payment"
+msgstr "చెల్లింపు నమోదు"
+
+msgid "Payment Amount"
+msgstr "చెల్లింపు మొత్తం"
+
+msgid "Enter a valid positive payment."
+msgstr "చెల్లుబాటు అయ్యే ధనాత్మక చెల్లింపు నమోదు చేయండి."
+
+msgid "Remarks"
+msgstr "గమనికలు"
+
+msgid "Optional note"
+msgstr "ఐచ్ఛిక గమనిక"
+
+msgid "Cancel"
+msgstr "రద్దు"
+
+msgid "Save Payment"
+msgstr "చెల్లింపును సేవ్ చేయండి"
+
+#, python-format
+msgid "Cycle %(cycle)s outstanding: %(amount)s"
+msgstr "సైకిల్ %(cycle)s బకాయి: %(amount)s"
+
+msgid "View All Customers"
+msgstr "అన్ని కస్టమర్లను చూడండి"
+
+msgid "Customer"
+msgstr "కస్టమర్"
+
+msgid "Due"
+msgstr "చెల్లించాల్సింది"
+
+msgid "Save"
+msgstr "సేవ్"
+
+msgid "Amount"
+msgstr "మొత్తం"
+
+msgid "No collections due for today."
+msgstr "ఈరోజుకు వసూళ్లు లేవు."
+
+msgid "Ledger"
+msgstr "లెడ్జర్"
+
+msgid "Back to Profile"
+msgstr "ప్రొఫైల్‌కు తిరిగి వెళ్ళండి"
+
+msgid "Current Balance"
+msgstr "ప్రస్తుత బ్యాలెన్స్"
+
+msgid "Date"
+msgstr "తేదీ"
+
+msgid "Given"
+msgstr "ఇచ్చినది"
+
+msgid "Balance"
+msgstr "బ్యాలెన్స్"
+
+msgid "No ledger entries yet."
+msgstr "ఇంకా లెడ్జర్ నమోదులు లేవు."
+
+msgid "Loan disbursed"
+msgstr "రుణం విడుదలైంది"
+
+msgid "Customer and loan schedule created"
+msgstr "కస్టమర్ మరియు రుణ షెడ్యూల్ సృష్టించబడింది"
+
+#, python-format
+msgid "Payment recorded. Remaining in cycle: %(remaining).2f"
+msgstr "చెల్లింపు నమోదు అయింది. సైకిల్‌లో మిగిలినది: %(remaining).2f"
+
+msgid "Customer name is required"
+msgstr "కస్టమర్ పేరు తప్పనిసరి"
+
+msgid "Phone must be 10 to 15 digits (optional + prefix)"
+msgstr "ఫోన్ నంబర్ 10 నుండి 15 అంకెలు ఉండాలి (ఐచ్ఛికంగా + తో)"
+
+msgid "Principal amount must be positive"
+msgstr "ప్రధాన మొత్తం ధనాత్మకంగా ఉండాలి"
+
+msgid "Principal amount is invalid"
+msgstr "ప్రధాన మొత్తం చెల్లదు"
+
+msgid "Interest rate must be between 0 and 100"
+msgstr "వడ్డీ శాతం 0 మరియు 100 మధ్య ఉండాలి"
+
+msgid "Interest rate is invalid"
+msgstr "వడ్డీ శాతం చెల్లదు"
+
+msgid "Duration must be greater than zero"
+msgstr "వ్యవధి సున్నా కంటే ఎక్కువగా ఉండాలి"
+
+msgid "Duration is invalid"
+msgstr "వ్యవధి చెల్లదు"
+
+msgid "Start date is invalid"
+msgstr "ప్రారంభ తేదీ చెల్లదు"
+
+msgid "Loan type must be Weekly or Monthly"
+msgstr "రుణ రకం వారంవారీ లేదా నెలవారీ కావాలి"
+
+msgid "Interest model must be Flat or Reducing"
+msgstr "వడ్డీ మోడల్ స్థిర లేదా తరుగుతున్నది కావాలి"
+
+msgid "Payment amount is invalid"
+msgstr "చెల్లింపు మొత్తం చెల్లదు"
+
+msgid "Payment amount must be greater than zero"
+msgstr "చెల్లింపు మొత్తం సున్నా కంటే ఎక్కువగా ఉండాలి"
+
+msgid "Schedule record not found"
+msgstr "షెడ్యూల్ రికార్డు కనబడలేదు"
+
+msgid "This cycle is already closed"
+msgstr "ఈ సైకిల్ ఇప్పటికే మూసివేయబడింది"
+
+msgid "Payment cannot exceed outstanding amount for this cycle"
+msgstr "ఈ సైకిల్‌కు బకాయి మొత్తాన్ని మించేలా చెల్లించలేరు"
+
+#, python-format
+msgid "Payment for cycle %(cycle)s"
+msgstr "సైకిల్ %(cycle)s కోసం చెల్లింపు"

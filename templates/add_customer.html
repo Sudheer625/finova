@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Add Customer') }} - Finova{% endblock %}
+{% block content %}
+<section class="page-header">
+    <div>
+        <h1 class="page-title">{{ _('Add Customer') }}</h1>
+        <p class="page-subtitle">{{ _('Create a new loan profile and auto-generate the payment schedule.') }}</p>
+    </div>
+</section>
+
+<section class="glass-card">
+    <form method="post" class="needs-validation" novalidate>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <div class="form-floating">
+                    <input type="text" id="name" name="name" class="form-control" placeholder="name" required value="{{ form.get('name', '') }}">
+                    <label for="name">{{ _('Customer Name') }}</label>
+                    <div class="invalid-feedback">{{ _('Customer name is required.') }}</div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-floating">
+                    <input type="tel" id="phone" name="phone" class="form-control" required pattern="\+?[0-9]{10,15}" placeholder="phone" value="{{ form.get('phone', '') }}">
+                    <label for="phone">{{ _('Phone Number') }}</label>
+                    <div class="invalid-feedback">{{ _('Enter a valid phone number.') }}</div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-floating">
+                    <input type="number" id="principal_amount" step="0.01" min="0.01" name="principal_amount" class="form-control" placeholder="principal" required value="{{ form.get('principal_amount', '') }}">
+                    <label for="principal_amount">{{ _('Principal Amount') }}</label>
+                    <div class="invalid-feedback">{{ _('Principal must be positive.') }}</div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-floating">
+                    <input type="number" id="interest_rate" step="0.01" min="0" max="100" name="interest_rate" class="form-control" placeholder="rate" required value="{{ form.get('interest_rate', '') }}">
+                    <label for="interest_rate">{{ _('Interest Rate') }} (%)</label>
+                    <div class="invalid-feedback">{{ _('Interest rate must be between 0 and 100.') }}</div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-floating">
+                    <select id="loan_type" name="loan_type" class="form-select" required>
+                        <option value="">{{ _('Select type') }}</option>
+                        <option value="weekly" {% if form.get('loan_type') == 'weekly' %}selected{% endif %}>{{ _('Weekly') }}</option>
+                        <option value="monthly" {% if form.get('loan_type') == 'monthly' %}selected{% endif %}>{{ _('Monthly') }}</option>
+                    </select>
+                    <label for="loan_type">{{ _('Loan Type') }}</label>
+                    <div class="invalid-feedback">{{ _('Select a loan type.') }}</div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-floating">
+                    <select id="interest_type" name="interest_type" class="form-select" required>
+                        <option value="">{{ _('Select model') }}</option>
+                        <option value="flat" {% if form.get('interest_type') == 'flat' %}selected{% endif %}>{{ _('Flat') }}</option>
+                        <option value="reducing" {% if form.get('interest_type') == 'reducing' %}selected{% endif %}>{{ _('Reducing') }}</option>
+                    </select>
+                    <label for="interest_type">{{ _('Interest Model') }}</label>
+                    <div class="invalid-feedback">{{ _('Select an interest model.') }}</div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-floating">
+                    <input type="number" id="duration" name="duration" min="1" class="form-control" placeholder="duration" required value="{{ form.get('duration', '') }}">
+                    <label for="duration">{{ _('Duration (cycles)') }}</label>
+                    <div class="invalid-feedback">{{ _('Duration must be at least 1.') }}</div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-floating">
+                    <input type="date" id="start_date" name="start_date" class="form-control" placeholder="date" required value="{{ form.get('start_date', '') }}">
+                    <label for="start_date">{{ _('Loan Start Date') }}</label>
+                    <div class="invalid-feedback">{{ _('Start date is required.') }}</div>
+                </div>
+            </div>
+        </div>
+        <div class="form-footer">
+            <a href="{{ url_for('main.customers') }}" class="btn btn-outline-dark">{{ _('Cancel') }}</a>
+            <button class="btn btn-primary" type="submit">
+                <i class="bi bi-check2-circle me-1"></i>{{ _('Save Customer') }}
+            </button>
+        </div>
+    </form>
+</section>
+{% endblock %}

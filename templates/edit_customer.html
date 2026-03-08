@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Edit Customer') }} - Finova{% endblock %}
+{% block content %}
+<section class="page-header">
+    <div>
+        <h1 class="page-title">{{ _('Edit Customer') }}</h1>
+        <p class="page-subtitle">{{ _('Update basic customer details without affecting loan calculations.') }}</p>
+    </div>
+</section>
+
+<section class="glass-card">
+    <form method="post" class="needs-validation" novalidate>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <div class="form-floating">
+                    <input type="text" id="name" name="name" class="form-control" required placeholder="name" value="{{ form.get('name', '') }}">
+                    <label for="name">{{ _('Customer Name') }}</label>
+                    <div class="invalid-feedback">{{ _('Customer name is required.') }}</div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-floating">
+                    <input type="tel" id="phone" name="phone" class="form-control" required pattern="\+?[0-9]{10,15}" placeholder="phone" value="{{ form.get('phone', '') }}">
+                    <label for="phone">{{ _('Phone Number') }}</label>
+                    <div class="invalid-feedback">{{ _('Enter a valid phone number.') }}</div>
+                </div>
+            </div>
+        </div>
+        <div class="form-footer">
+            <a href="{{ url_for('main.customer_profile', customer_id=customer.id) }}" class="btn btn-outline-dark">{{ _('Cancel') }}</a>
+            <button type="submit" class="btn btn-primary">{{ _('Update Customer') }}</button>
+        </div>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Customer Profile') }} - Finova{% endblock %}
+{% block content %}
+<section class="profile-hero">
+    <div>
+        <h1 class="page-title mb-1">{{ customer.name }}</h1>
+        <p class="page-subtitle mb-0">{{ _('Phone') }}: {{ customer.phone }}</p>
+    </div>
+    <div class="d-flex gap-2 flex-wrap">
+        <a href="{{ url_for('main.edit_customer', customer_id=customer.id) }}" class="btn btn-outline-secondary">
+            <i class="bi bi-pencil-square me-1"></i>{{ _('Edit') }}
+        </a>
+        <form method="post" action="{{ url_for('main.delete_customer', customer_id=customer.id) }}" onsubmit="return confirm('{{ _('Delete this customer?') }}');">
+            <button type="submit" class="btn btn-outline-danger">
+                <i class="bi bi-trash3 me-1"></i>{{ _('Delete') }}
+            </button>
+        </form>
+        <a href="{{ url_for('main.ledger', customer_id=customer.id) }}" class="btn btn-outline-dark">
+            <i class="bi bi-journal-text me-1"></i>{{ _('View Ledger') }}
+        </a>
+        <a href="{{ url_for('main.ledger_pdf', customer_id=customer.id) }}" class="btn btn-primary">
+            <i class="bi bi-file-earmark-pdf me-1"></i>{{ _('Download PDF') }}
+        </a>
+    </div>
+</section>
+
+<section class="row g-3 mb-4">
+    <div class="col-12 col-md-4">
+        <div class="metric-card">
+            <span class="metric-icon bg-teal-subtle"><i class="bi bi-bank"></i></span>
+            <div>
+                <p class="metric-label">{{ _('Principal') }}</p>
+                <h3 class="metric-value">{{ "%.2f"|format(customer.principal_amount) }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-4">
+        <div class="metric-card">
+            <span class="metric-icon bg-success-subtle"><i class="bi bi-currency-dollar"></i></span>
+            <div>
+                <p class="metric-label">{{ _('Total Collected') }}</p>
+                <h3 class="metric-value">{{ "%.2f"|format(total_paid) }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-4">
+        <div class="metric-card">
+            <span class="metric-icon bg-warning-subtle"><i class="bi bi-hourglass-bottom"></i></span>
+            <div>
+                <p class="metric-label">{{ _('Remaining Balance') }}</p>
+                <h3 class="metric-value">{{ "%.2f"|format(balance) }}</h3>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="table-shell">
+    <div class="table-title-row">
+        <h2>{{ _('Payment Schedule') }}</h2>
+    </div>
+    <div class="table-responsive">
+        <table class="table modern-table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>{{ _('Cycle') }}</th>
+                    <th>{{ _('Due Date') }}</th>
+                    <th>{{ _('Due Amount') }}</th>
+                    <th>{{ _('Paid Amount') }}</th>
+                    <th>{{ _('Remaining') }}</th>
+                    <th>{{ _('Status') }}</th>
+                    <th class="text-end">{{ _('Edit Payment') }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in schedule %}
+                <tr>
+                    <td>{{ row.cycle_number }}</td>
+                    <td>{{ row.due_date }}</td>
+                    <td>{{ "%.2f"|format(row.due_amount) }}</td>
+                    <td>{{ "%.2f"|format(row.paid_amount) }}</td>
+                    <td>{{ "%.2f"|format(row.remaining_amount) }}</td>
+                    <td>
+                        {% if row.status == 'paid' %}
+                            <span class="status-badge status-paid">{{ _('Paid') }}</span>
+                        {% elif row.status == 'overdue' %}
+                            <span class="status-badge status-overdue">{{ _('Overdue') }}</span>
+                        {% elif row.status == 'carried' %}
+                            <span class="status-badge status-info">{{ _('Carried') }}</span>
+                        {% else %}
+                            <span class="status-badge status-pending">{{ _('Pending') }}</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-end">
+                        {% if row.status in ['pending', 'overdue'] %}
+                        <button
+                            type="button"
+                            class="btn btn-sm btn-outline-primary open-payment-modal"
+                            data-bs-toggle="modal"
+                            data-bs-target="#paymentModal"
+                            data-action="{{ url_for('main.add_payment', customer_id=customer.id, schedule_id=row.id) }}"
+                            data-cycle="{{ row.cycle_number }}"
+                            data-outstanding="{{ '%.2f'|format(row.remaining_amount) }}"
+                            data-outstanding-label="{{ _('Cycle %(cycle)s outstanding: %(amount)s', cycle=row.cycle_number, amount='%.2f'|format(row.remaining_amount)) }}"
+                        ><i class="bi bi-pencil-square me-1"></i>{{ _('Record') }}</button>
+                        {% else %}
+                        <span class="text-muted small">{{ _('Closed') }}</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<div class="modal fade" id="paymentModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content shadow-lg border-0">
+            <form method="post" id="paymentForm" class="needs-validation" novalidate>
+                <div class="modal-header">
+                    <h5 class="modal-title">{{ _('Record Payment') }}</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ _('Close') }}"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="badge text-bg-light border mb-3" id="paymentCycleInfo"></p>
+                    <div class="form-floating mb-3">
+                        <input type="number" step="0.01" min="0.01" name="payment_amount" id="paymentAmount" class="form-control" required placeholder="payment">
+                        <label for="paymentAmount">{{ _('Payment Amount') }}</label>
+                        <div class="invalid-feedback">{{ _('Enter a valid positive payment.') }}</div>
+                    </div>
+                    <div class="form-floating">
+                        <textarea class="form-control" name="remarks" id="remarks" rows="2" placeholder="{{ _('Optional note') }}"></textarea>
+                        <label for="remarks">{{ _('Remarks') }}</label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">{{ _('Cancel') }}</button>
+                    <button type="submit" class="btn btn-primary">{{ _('Save Payment') }}</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

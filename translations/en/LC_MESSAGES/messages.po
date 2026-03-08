@@ -1,0 +1,360 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: loan-tracker 1.0\n"
+"POT-Creation-Date: 2026-03-04 00:00+0000\n"
+"PO-Revision-Date: 2026-03-04 00:00+0000\n"
+"Last-Translator: System <noreply@example.com>\n"
+"Language: en\n"
+"Language-Team: English\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Loan Tracker"
+msgstr "Loan Tracker"
+
+msgid "Micro Lending Tracker"
+msgstr "Micro Lending Tracker"
+
+msgid "Toggle navigation"
+msgstr "Toggle navigation"
+
+msgid "Dashboard"
+msgstr "Dashboard"
+
+msgid "Customers"
+msgstr "Customers"
+
+msgid "Today's Collections"
+msgstr "Today's Collections"
+
+msgid "Add Customer"
+msgstr "Add Customer"
+
+msgid "Language"
+msgstr "Language"
+
+msgid "Close"
+msgstr "Close"
+
+msgid "View Customers"
+msgstr "View Customers"
+
+msgid "Total Money Given"
+msgstr "Total Money Given"
+
+msgid "Total Money Collected"
+msgstr "Total Money Collected"
+
+msgid "Total Pending Amount"
+msgstr "Total Pending Amount"
+
+msgid "Overdue Customers"
+msgstr "Overdue Customers"
+
+msgid "Quick Actions"
+msgstr "Quick Actions"
+
+msgid "Use quick actions to manage loans and collections quickly."
+msgstr "Use quick actions to manage loans and collections quickly."
+
+msgid "Add New Customer"
+msgstr "Add New Customer"
+
+msgid "Search Customers"
+msgstr "Search Customers"
+
+msgid "Record Today's Payments"
+msgstr "Record Today's Payments"
+
+msgid "Customer Name"
+msgstr "Customer Name"
+
+msgid "Customer name is required."
+msgstr "Customer name is required."
+
+msgid "Phone Number"
+msgstr "Phone Number"
+
+msgid "Enter a valid phone number."
+msgstr "Enter a valid phone number."
+
+msgid "Principal Amount"
+msgstr "Principal Amount"
+
+msgid "Principal must be positive."
+msgstr "Principal must be positive."
+
+msgid "Interest Rate"
+msgstr "Interest Rate"
+
+msgid "Interest Rate (%)"
+msgstr "Interest Rate (%)"
+
+msgid "Interest rate must be between 0 and 100."
+msgstr "Interest rate must be between 0 and 100."
+
+msgid "Loan Type"
+msgstr "Loan Type"
+
+msgid "Select type"
+msgstr "Select type"
+
+msgid "Weekly"
+msgstr "Weekly"
+
+msgid "Monthly"
+msgstr "Monthly"
+
+msgid "Select a loan type."
+msgstr "Select a loan type."
+
+msgid "Interest Model"
+msgstr "Interest Model"
+
+msgid "Select model"
+msgstr "Select model"
+
+msgid "Flat"
+msgstr "Flat"
+
+msgid "Reducing"
+msgstr "Reducing"
+
+msgid "Select an interest model."
+msgstr "Select an interest model."
+
+msgid "Duration (cycles)"
+msgstr "Duration (cycles)"
+
+msgid "Duration must be at least 1."
+msgstr "Duration must be at least 1."
+
+msgid "Loan Start Date"
+msgstr "Loan Start Date"
+
+msgid "Start date is required."
+msgstr "Start date is required."
+
+msgid "Save Customer"
+msgstr "Save Customer"
+
+msgid "Search by Name"
+msgstr "Search by Name"
+
+msgid "Search by Phone"
+msgstr "Search by Phone"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "All"
+msgstr "All"
+
+msgid "Pending"
+msgstr "Pending"
+
+msgid "Completed"
+msgstr "Completed"
+
+msgid "Overdue"
+msgstr "Overdue"
+
+msgid "Apply"
+msgstr "Apply"
+
+msgid "Name"
+msgstr "Name"
+
+msgid "Phone"
+msgstr "Phone"
+
+msgid "Principal"
+msgstr "Principal"
+
+msgid "Rate"
+msgstr "Rate"
+
+msgid "Action"
+msgstr "Action"
+
+msgid "Profile"
+msgstr "Profile"
+
+msgid "No customers found."
+msgstr "No customers found."
+
+msgid "Customer Profile"
+msgstr "Customer Profile"
+
+msgid "View Ledger"
+msgstr "View Ledger"
+
+msgid "Download PDF"
+msgstr "Download PDF"
+
+msgid "Total Collected"
+msgstr "Total Collected"
+
+msgid "Remaining Balance"
+msgstr "Remaining Balance"
+
+msgid "Payment Schedule"
+msgstr "Payment Schedule"
+
+msgid "Cycle"
+msgstr "Cycle"
+
+msgid "Due Date"
+msgstr "Due Date"
+
+msgid "Due Amount"
+msgstr "Due Amount"
+
+msgid "Paid Amount"
+msgstr "Paid Amount"
+
+msgid "Remaining"
+msgstr "Remaining"
+
+msgid "Edit Payment"
+msgstr "Edit Payment"
+
+msgid "Paid"
+msgstr "Paid"
+
+msgid "Carried"
+msgstr "Carried"
+
+msgid "Record"
+msgstr "Record"
+
+msgid "Closed"
+msgstr "Closed"
+
+msgid "Record Payment"
+msgstr "Record Payment"
+
+msgid "Payment Amount"
+msgstr "Payment Amount"
+
+msgid "Enter a valid positive payment."
+msgstr "Enter a valid positive payment."
+
+msgid "Remarks"
+msgstr "Remarks"
+
+msgid "Optional note"
+msgstr "Optional note"
+
+msgid "Cancel"
+msgstr "Cancel"
+
+msgid "Save Payment"
+msgstr "Save Payment"
+
+#, python-format
+msgid "Cycle %(cycle)s outstanding: %(amount)s"
+msgstr "Cycle %(cycle)s outstanding: %(amount)s"
+
+msgid "View All Customers"
+msgstr "View All Customers"
+
+msgid "Customer"
+msgstr "Customer"
+
+msgid "Due"
+msgstr "Due"
+
+msgid "Save"
+msgstr "Save"
+
+msgid "Amount"
+msgstr "Amount"
+
+msgid "No collections due for today."
+msgstr "No collections due for today."
+
+msgid "Ledger"
+msgstr "Ledger"
+
+msgid "Back to Profile"
+msgstr "Back to Profile"
+
+msgid "Current Balance"
+msgstr "Current Balance"
+
+msgid "Date"
+msgstr "Date"
+
+msgid "Given"
+msgstr "Given"
+
+msgid "Balance"
+msgstr "Balance"
+
+msgid "No ledger entries yet."
+msgstr "No ledger entries yet."
+
+msgid "Loan disbursed"
+msgstr "Loan disbursed"
+
+msgid "Customer and loan schedule created"
+msgstr "Customer and loan schedule created"
+
+#, python-format
+msgid "Payment recorded. Remaining in cycle: %(remaining).2f"
+msgstr "Payment recorded. Remaining in cycle: %(remaining).2f"
+
+msgid "Customer name is required"
+msgstr "Customer name is required"
+
+msgid "Phone must be 10 to 15 digits (optional + prefix)"
+msgstr "Phone must be 10 to 15 digits (optional + prefix)"
+
+msgid "Principal amount must be positive"
+msgstr "Principal amount must be positive"
+
+msgid "Principal amount is invalid"
+msgstr "Principal amount is invalid"
+
+msgid "Interest rate must be between 0 and 100"
+msgstr "Interest rate must be between 0 and 100"
+
+msgid "Interest rate is invalid"
+msgstr "Interest rate is invalid"
+
+msgid "Duration must be greater than zero"
+msgstr "Duration must be greater than zero"
+
+msgid "Duration is invalid"
+msgstr "Duration is invalid"
+
+msgid "Start date is invalid"
+msgstr "Start date is invalid"
+
+msgid "Loan type must be Weekly or Monthly"
+msgstr "Loan type must be Weekly or Monthly"
+
+msgid "Interest model must be Flat or Reducing"
+msgstr "Interest model must be Flat or Reducing"
+
+msgid "Payment amount is invalid"
+msgstr "Payment amount is invalid"
+
+msgid "Payment amount must be greater than zero"
+msgstr "Payment amount must be greater than zero"
+
+msgid "Schedule record not found"
+msgstr "Schedule record not found"
+
+msgid "This cycle is already closed"
+msgstr "This cycle is already closed"
+
+msgid "Payment cannot exceed outstanding amount for this cycle"
+msgstr "Payment cannot exceed outstanding amount for this cycle"
+
+#, python-format
+msgid "Payment for cycle %(cycle)s"
+msgstr "Payment for cycle %(cycle)s"
